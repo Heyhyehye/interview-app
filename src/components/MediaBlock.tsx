@@ -21,7 +21,9 @@ export function MediaBlock({ media }: { media: Media }) {
               <div className="media-label">{img.label}</div>
               {img.src ? (
                 <button className="media-zoom" onClick={() => setZoomed(img)} aria-label={`${img.label} 크게 보기`}>
-                  <img src={img.src} alt={img.alt ?? img.label} loading="lazy" />
+                  <span className="phone">
+                    <img src={img.src} alt={img.alt ?? img.label} loading="lazy" />
+                  </span>
                 </button>
               ) : (
                 <div className="placeholder">이미지 준비 중</div>
@@ -40,7 +42,9 @@ export function MediaBlock({ media }: { media: Media }) {
               </button>
             </div>
             <div className="lightbox-body">
-              <img src={zoomed.src} alt={zoomed.alt ?? zoomed.label} onClick={(e) => e.stopPropagation()} />
+              <span className="phone large" onClick={(e) => e.stopPropagation()}>
+                <img src={zoomed.src} alt={zoomed.alt ?? zoomed.label} />
+              </span>
             </div>
           </div>
         )}
