@@ -231,10 +231,10 @@ export const sections: Section[] = [
           '이동 및 활동 소요 시간을 계산해 다음 일정 시작 전까지 이용 가능한 주변 액티비티/체험 목록을 보여준다면, 두 화면 중 어느 쪽에서 무엇을 선택하시겠어요? 시간, 지역, 예산, 인원별 목록에서 무엇을 가장 먼저 보겠으며, 어떤 요인이 선택에 가장 큰 영향을 미칠 것 같나요?',
         media: {
           type: 'images',
-          caption: '두 화면을 비교해 보세요.',
+          caption: '두 화면을 비교해 보세요. 이미지를 누르면 크게 볼 수 있어요.',
           items: [
-            { label: '화면 A', src: '' },
-            { label: '화면 B', src: '' },
+            { label: '화면 A', src: 'media/screen-a.jpg', alt: '지도 앱에서 보드카페를 검색한 화면' },
+            { label: '화면 B', src: 'media/screen-b.png', alt: '남은 시간 안에 끝나는 활동 목록 화면' },
           ],
         },
       },
