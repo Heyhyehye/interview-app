@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FlatStep } from '../data/questions'
 import { sections } from '../data/questions'
-import type { Answer, AnswerMode, ContactAnswer } from '../types'
+import type { Answer, ContactAnswer } from '../types'
 import { AnswerInput } from './AnswerInput'
 import { ContactStep } from './ContactStep'
 import { MediaBlock } from './MediaBlock'
@@ -12,10 +12,8 @@ interface Props {
   total: number
   answer: Answer | undefined
   contact: ContactAnswer
-  preferredMode: AnswerMode
   submitting: boolean
-  onAnswerChange: (patch: Partial<Answer>) => void
-  onModeChange: (mode: AnswerMode) => void
+  onAnswerChange: (text: string) => void
   onContactChange: (patch: Partial<ContactAnswer>) => void
   onPrev: () => void
   onNext: () => void
@@ -23,11 +21,10 @@ interface Props {
 }
 
 export function QuestionScreen(props: Props) {
-  const { step, index, total, answer, contact, preferredMode, submitting } = props
+  const { step, index, total, answer, contact, submitting } = props
   const [showContext, setShowContext] = useState(false)
   const topRef = useRef<HTMLDivElement>(null)
   const isLast = index === total - 1
-  const mode = answer?.mode ?? preferredMode
 
   useEffect(() => {
     setShowContext(false)
@@ -35,7 +32,7 @@ export function QuestionScreen(props: Props) {
   }, [step.id])
 
   const hasAnswer =
-    step.kind === 'contact' ? contact.wantsNotify !== null : !!(answer?.text.trim() || answer?.audio)
+    step.kind === 'contact' ? contact.wantsNotify !== null : !!answer?.text.trim()
 
   const nextLabel = submitting ? '보내는 중…' : isLast ? '제출하기' : hasAnswer ? '다음' : '건너뛰기'
 
@@ -83,12 +80,7 @@ export function QuestionScreen(props: Props) {
         {step.kind === 'contact' ? (
           <ContactStep value={contact} onChange={props.onContactChange} />
         ) : (
-          <AnswerInput
-            value={answer}
-            mode={mode}
-            onModeChange={props.onModeChange}
-            onChange={props.onAnswerChange}
-          />
+          <AnswerInput value={answer?.text ?? ''} onChange={props.onAnswerChange} />
         )}
       </section>
 

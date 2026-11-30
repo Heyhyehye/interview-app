@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { flatSteps } from './data/questions'
-import type { Answer, AnswerMode, Answers, ContactAnswer } from './types'
+import type { Answers, ContactAnswer } from './types'
 import { IntroScreen } from './components/IntroScreen'
 import { QuestionScreen } from './components/QuestionScreen'
 import { DoneScreen } from './components/DoneScreen'
@@ -19,19 +19,14 @@ export default function App() {
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<Answers>({})
   const [contact, setContact] = useState<ContactAnswer>(emptyContact)
-  const [preferredMode, setPreferredMode] = useState<AnswerMode>('voice')
   const [submitting, setSubmitting] = useState(false)
 
   const step = flatSteps[index]
 
-  // 글 답변만 임시 저장 (음성 파일은 저장하지 않음)
+  // 새로고침해도 이어서 답할 수 있게 임시 저장
   useEffect(() => {
     if (screen !== 'question') return
-    const textOnly: NonNullable<ReturnType<typeof loadDraft>>['answers'] = {}
-    for (const [id, a] of Object.entries(answers)) {
-      textOnly[id] = { mode: a.mode, text: a.text, updatedAt: a.updatedAt, hadAudio: !!a.audio }
-    }
-    saveDraft({ sessionId, startedAt, index, answers: textOnly, contact })
+    saveDraft({ sessionId, startedAt, index, answers, contact })
   }, [screen, sessionId, startedAt, index, answers, contact])
 
   const start = () => {
@@ -47,29 +42,20 @@ export default function App() {
   const inMemory = Object.keys(answers).length > 0 || contact.wantsNotify !== null
 
   const resume = () => {
-    if (inMemory) return setScreen('question') // '처음으로'에서 돌아온 경우 (음성도 유지)
+    if (inMemory) return setScreen('question') // '처음으로'에서 돌아온 경우
     if (!draft) return start()
-    setAnswers(Object.fromEntries(Object.entries(draft.answers).map(([id, a]) => [id, { mode: a.mode, text: a.text, updatedAt: a.updatedAt }])))
+    setAnswers(draft.answers)
     setContact(draft.contact ?? emptyContact)
     setIndex(Math.min(draft.index, flatSteps.length - 1))
     setScreen('question')
   }
 
   const updateAnswer = useCallback(
-    (patch: Partial<Answer>) => {
-      const id = step.id
-      setAnswers((prev) => {
-        const base: Answer = prev[id] ?? { mode: preferredMode, text: '', updatedAt: '' }
-        return { ...prev, [id]: { ...base, ...patch, updatedAt: new Date().toISOString() } }
-      })
+    (text: string) => {
+      setAnswers((prev) => ({ ...prev, [step.id]: { text, updatedAt: new Date().toISOString() } }))
     },
-    [step.id, preferredMode],
+    [step.id],
   )
-
-  const changeMode = (mode: AnswerMode) => {
-    setPreferredMode(mode)
-    updateAnswer({ mode })
-  }
 
   const next = async () => {
     if (index < flatSteps.length - 1) {
@@ -78,9 +64,7 @@ export default function App() {
     }
     setSubmitting(true)
     try {
-      await submitInterview(buildPayload(sessionId, startedAt, answers, contact), answers)
-      // 제출 후 브라우저 메모리의 음성도 즉시 정리
-      Object.values(answers).forEach((a) => a.audio && URL.revokeObjectURL(a.audio.url))
+      await submitInterview(buildPayload(sessionId, startedAt, answers, contact))
       setAnswers({})
       clearDraft()
       setScreen('done')
@@ -104,10 +88,8 @@ export default function App() {
       total={flatSteps.length}
       answer={answers[step.id]}
       contact={contact}
-      preferredMode={preferredMode}
       submitting={submitting}
       onAnswerChange={updateAnswer}
-      onModeChange={changeMode}
       onContactChange={(patch) => setContact((c) => ({ ...c, ...patch }))}
       onPrev={() => setIndex((i) => Math.max(0, i - 1))}
       onNext={next}

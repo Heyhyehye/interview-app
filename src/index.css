@@ -173,17 +173,6 @@ h1 { font-size: 28px; line-height: 1.3; letter-spacing: -0.02em; margin: 8px 0 1
 
 /* ---------- Answer ---------- */
 .answer { margin-top: 20px; }
-.segmented {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
-  background: var(--surface-2); padding: 4px; border-radius: 12px; margin-bottom: 14px;
-}
-.segmented button {
-  border: 0; background: transparent; padding: 10px; border-radius: 9px;
-  font-weight: 600; font-size: 15px; color: var(--text-2);
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-}
-.segmented button.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
-
 .textarea {
   width: 100%; resize: vertical; min-height: 120px;
   font: inherit; color: var(--text);
@@ -191,41 +180,6 @@ h1 { font-size: 28px; line-height: 1.3; letter-spacing: -0.02em; margin: 8px 0 1
   padding: 14px 16px;
 }
 .textarea:focus { outline: none; border-color: var(--accent); }
-
-.voice { display: grid; gap: 14px; }
-.recorder {
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 28px 16px;
-}
-.mic-btn {
-  width: 84px; height: 84px; border-radius: 50%; border: 0;
-  background: var(--accent); color: var(--accent-ink);
-  display: grid; place-items: center;
-  box-shadow: 0 6px 20px rgb(255 107 61 / 0.35);
-  transition: transform 0.15s;
-}
-.mic-btn:active:not(:disabled) { transform: scale(0.95); }
-.mic-btn.recording { background: var(--danger); animation: pulse 1.6s infinite; }
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgb(214 69 61 / 0.45); }
-  70% { box-shadow: 0 0 0 18px rgb(214 69 61 / 0); }
-  100% { box-shadow: 0 0 0 0 rgb(214 69 61 / 0); }
-}
-.recorder-label { font-size: 14px; color: var(--text-2); display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
-.rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); animation: blink 1s infinite; }
-@keyframes blink { 50% { opacity: 0.3; } }
-.live-transcript { margin: 0; font-size: 15px; color: var(--text); text-align: center; max-height: 160px; overflow-y: auto; }
-.interim { color: var(--text-3); }
-
-.clip {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 14px; display: grid; gap: 10px;
-}
-.clip audio { width: 100%; }
-.clip-actions { display: flex; gap: 8px; justify-content: flex-end; }
-.transcript-edit { display: grid; gap: 6px; }
-.transcript-edit span { font-size: 13px; color: var(--text-2); }
 
 .notice { margin: 0; padding: 10px 12px; border-radius: 10px; font-size: 14px; }
 .notice.warn { background: var(--accent-soft); color: var(--text); }

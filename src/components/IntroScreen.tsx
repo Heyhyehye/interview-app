@@ -14,22 +14,15 @@ export function IntroScreen({ hasDraft, onStart, onResume }: Props) {
       <p className="lead">
         {config.subtitle}. 질문이 하나씩 나오고, 정답은 없어요.
         <br />
-        최근 경험을 떠올리며 있는 그대로 들려주시면 돼요.
+        최근 경험을 떠올리며 있는 그대로 적어 주시면 돼요.
       </p>
 
       <ul className="how">
         <li>
-          <span className="how-icon" aria-hidden>🎙️</span>
+          <span className="how-icon" aria-hidden>✍️</span>
           <div>
-            <strong>말로 답해도 돼요</strong>
-            <p>버튼을 누르고 편하게 이야기해 주세요.</p>
-          </div>
-        </li>
-        <li>
-          <span className="how-icon" aria-hidden>⌨️</span>
-          <div>
-            <strong>글로 써도 돼요</strong>
-            <p>질문마다 편한 방식을 골라 답할 수 있어요.</p>
+            <strong>짧게 적어도 괜찮아요</strong>
+            <p>떠오르는 대로 편하게 적어 주세요.</p>
           </div>
         </li>
         <li>
@@ -42,8 +35,8 @@ export function IntroScreen({ hasDraft, onStart, onResume }: Props) {
       </ul>
 
       <div className="privacy">
-        <strong>🔒 음성은 걱정하지 마세요</strong>
-        <p>녹음된 음성은 답변을 수합한 뒤 즉시 삭제돼요. 이름 등 개인 정보는 묻지 않아요.</p>
+        <strong>🔒 개인 정보는 묻지 않아요</strong>
+        <p>이름이나 연락처 없이 답할 수 있어요. 답변은 서비스 연구에만 쓰여요.</p>
       </div>
 
       <div className="intro-actions">

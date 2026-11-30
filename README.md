@@ -1,6 +1,6 @@
 # 인터뷰 응답 웹페이지
 
-질문이 하나씩 나오고, 응답자가 **말(음성)** 또는 **글**로 편하게 답하는 인터뷰 페이지입니다.
+질문이 하나씩 나오고, 응답자가 글로 편하게 답하는 인터뷰 페이지입니다.
 현재는 프론트엔드만 있고, 제출 시 브라우저 콘솔에 결과가 찍힙니다 (DB 연결 전).
 
 ## 실행
@@ -10,17 +10,15 @@ npm install
 npm run dev
 ```
 
-> 마이크 녹음은 **HTTPS 또는 localhost** 에서만 동작합니다. 배포 시 HTTPS 주소를 사용하세요.
-
 ## 폴더 구조
 
 | 파일 | 역할 |
 | --- | --- |
 | `src/data/questions.ts` | **질문 목록** (섹션 → 단계). 문구 수정은 여기서 |
 | `src/config.ts` | 페이지 제목, 예상 소요 시간, 카카오톡 채널 링크 |
-| `src/lib/api.ts` | **DB 연결 지점** (`submitInterview`, `uploadAudio` — 지금은 mock) |
-| `src/lib/storage.ts` | 새로고침 대비 글 답변 임시 저장 (음성은 저장 안 함) |
-| `src/components/AnswerInput.tsx` | 말로/글로 답하기 (녹음 + 브라우저 받아쓰기) |
+| `src/lib/api.ts` | **DB 연결 지점** (`submitInterview` — 지금은 mock) |
+| `src/lib/storage.ts` | 새로고침 대비 답변 임시 저장 |
+| `src/components/AnswerInput.tsx` | 글 답변 입력칸 |
 | `src/components/MediaBlock.tsx` | 질문에 붙는 사진/영상 |
 
 ## 사진·영상 추가하기
@@ -39,22 +37,12 @@ npm run dev
 - 섹션 이름은 의도가 드러나지 않도록 중립적으로 변경
 - 영상은 앞선 답변에 영향을 주지 않도록 6-5 이후에 노출 (원본 순서 유지)
 
-## 음성 처리 (DB 연결 시 권장 흐름)
-
-1. 녹음 파일은 제출 전까지 **브라우저 메모리에만** 존재 (새로고침하면 사라짐)
-2. 제출 시 `uploadAudio` 로 업로드 → 서버에서 텍스트 변환(STT)
-3. 변환 직후 **원본 음성 즉시 삭제** — 응답자에게 이렇게 안내하고 있으므로 꼭 지켜 주세요
-4. 텍스트만 DB에 저장
-
-Chrome·Edge 등에서는 녹음하는 동안 브라우저가 실시간으로 받아 적어 주고, 응답자가 그 내용을 고칠 수 있습니다.
-지원하지 않는 브라우저(일부 Safari 등)에서는 녹음만 되므로 서버 STT가 필요합니다.
-
 ## 제출 데이터 형태
 
 ```ts
 {
   sessionId, startedAt, submittedAt, userAgent,
-  answers: [{ questionId: 'q1-1', prompt, mode: 'voice' | 'text', text, audioDurationSec? }],
+  answers: [{ questionId: 'q1-1', prompt, text }],
   contact: { wantsNotify: true | false | null, contact: '', kakaoChannelClicked: false }
 }
 ```

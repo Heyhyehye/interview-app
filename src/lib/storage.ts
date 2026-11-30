@@ -1,14 +1,13 @@
 import type { Answers, ContactAnswer } from '../types'
 
-// 새로고침해도 이어서 답할 수 있도록 '글' 답변만 브라우저에 임시 저장합니다.
-// 음성 파일은 저장하지 않습니다.
+// 새로고침해도 이어서 답할 수 있도록 답변을 브라우저에 임시 저장합니다.
 const KEY = 'interview-draft-v1'
 
 export interface Draft {
   sessionId: string
   startedAt: string
   index: number
-  answers: Record<string, Omit<Answers[string], 'audio'> & { hadAudio?: boolean }>
+  answers: Answers
   contact: ContactAnswer
 }
 
