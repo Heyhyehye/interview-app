@@ -279,8 +279,9 @@ export const sections: Section[] = [
         hint: '좋았던 점, 아쉬웠던 점, 궁금한 점 무엇이든 괜찮아요.',
         media: {
           type: 'video',
-          src: '',
-          caption: '약 1분 30초 분량의 짧은 영상이에요.',
+          src: 'media/intro.mp4',
+          poster: 'media/intro-poster.jpg',
+          caption: '약 1분 30초 분량의 짧은 영상이에요. 끝까지 보신 뒤 답해 주세요.',
         },
       },
       {

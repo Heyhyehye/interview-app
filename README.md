@@ -25,10 +25,10 @@ npm run dev
 
 ## 사진·영상 추가하기
 
-1. 파일을 `public/media/` 에 넣습니다. (예: `public/media/screen-a.png`, `public/media/intro.mp4`)
+1. 파일을 `public/media/` 에 넣습니다. (예: `public/media/screen-a.png`)
 2. `src/data/questions.ts` 에서 해당 질문의 `src` 를 채웁니다.
-   - 6-1 화면 A/B 비교: `id: 'q6-1'` → `items: [{ label: '화면 A', src: '/media/screen-a.png' }, ...]`
-   - 소개 영상(0:00~1:30 구간만 편집한 파일): `id: 'video-reaction'` → `src: '/media/intro.mp4'`
+   - 6-1 화면 A/B 비교: `id: 'q6-1'` → `items: [{ label: '화면 A', src: 'media/screen-a.png' }, ...]`
+   - 소개 영상: `public/media/intro.mp4` 에 이미 들어가 있음 (원본에서 이용자 화면 0:00~1:28만 잘라 H.264로 변환, 업체 화면 제외)
 
 `src` 가 비어 있으면 "이미지 준비 중 / 영상 준비 중" 상자가 대신 보입니다.
 
