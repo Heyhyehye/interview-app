@@ -15,7 +15,7 @@ export interface Step {
   /** DB 저장 시 키로 쓰이는 고유 ID (예: 'q1-1') */
   id: string
   kind: StepKind
-  /** 상위 질문 (하위 질문 화면에서 맥락으로 작게 표시) */
+  /** 상위 질문 (원본 질문지 구조 기록용, 화면에는 표시하지 않음) */
   context?: string
   /** 응답자에게 보이는 질문 */
   prompt: string

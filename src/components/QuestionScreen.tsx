@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import type { FlatStep } from '../data/questions'
 import { sections } from '../data/questions'
 import type { Answer, ContactAnswer } from '../types'
@@ -22,12 +22,10 @@ interface Props {
 
 export function QuestionScreen(props: Props) {
   const { step, index, total, answer, contact, submitting } = props
-  const [showContext, setShowContext] = useState(false)
   const topRef = useRef<HTMLDivElement>(null)
   const isLast = index === total - 1
 
   useEffect(() => {
-    setShowContext(false)
     topRef.current?.scrollIntoView({ block: 'start' })
   }, [step.id])
 
@@ -63,15 +61,6 @@ export function QuestionScreen(props: Props) {
       </header>
 
       <section className="q-body" key={step.id}>
-        {step.context && (
-          <div className={`context ${showContext ? 'open' : ''}`}>
-            <button className="context-toggle" onClick={() => setShowContext((v) => !v)}>
-              {showContext ? '큰 질문 접기' : '큰 질문 보기'}
-            </button>
-            {showContext && <p>{step.context}</p>}
-          </div>
-        )}
-
         <h2 className="prompt">{step.prompt}</h2>
         {step.hint && <p className="hint">{step.hint}</p>}
 
